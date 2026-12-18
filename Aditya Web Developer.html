@@ -1,0 +1,268 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Aditya Web Developer</title>
+<meta name="claude:search" content="Personal portfolio page for Aditya, a freelance web developer who builds one-page business websites, landing pages and browser games. Shows services with starting prices, three of his own projects, how he works with clients, and contact buttons. Cool blue-grey look with a monospace accent, works in light and dark mode.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: wide left-aligned hero with a miniature browser window beside the headline, then services, work, process and contact in a single 1080px column. */
+:root {
+  --bg: #eef1f5;
+  --surface: #ffffff;
+  --fg: #111823;
+  --muted: #536071;
+  --line: #d4dbe4;
+  --accent: #2b55e6;
+  --accent-fg: #ffffff;
+  --signal: #b4570a;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d121a; --surface: #151c27; --fg: #e8edf4; --muted: #95a3b6;
+    --line: #263142; --accent: #7e9cff; --accent-fg: #0d121a; --signal: #f0a35a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d121a; --surface: #151c27; --fg: #e8edf4; --muted: #95a3b6;
+  --line: #263142; --accent: #7e9cff; --accent-fg: #0d121a; --signal: #f0a35a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-block: 0 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-block: 22px; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.01em; text-decoration: none; }
+.brand span { color: var(--accent); }
+nav { display: flex; gap: 20px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.8rem; }
+nav a { text-decoration: none; color: var(--muted); padding-block: 4px; }
+nav a:hover { color: var(--fg); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; align-items: center; padding-block: 48px 72px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; color: var(--signal); letter-spacing: 0.04em; margin: 0 0 16px; }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.3rem, 5.6vw, 4rem); line-height: 1.02; letter-spacing: -0.03em; margin: 0 0 20px; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--accent); }
+.lede { color: var(--muted); font-size: 1.125rem; max-width: 52ch; margin: 0 0 28px; }
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.95rem; text-decoration: none; padding: 12px 20px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.btn:hover { filter: brightness(1.06); }
+
+/* miniature browser */
+.browser { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px -22px rgba(17, 24, 35, 0.45); min-width: 0; }
+.browser-bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.url { margin-left: 10px; flex: 1; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); background: var(--bg); border-radius: 6px; padding: 4px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shop { padding: 20px; display: grid; gap: 14px; }
+.shop-hero { border-radius: 8px; padding: 22px 18px; background: var(--accent); color: var(--accent-fg); }
+.shop-hero b { font-family: var(--font-display); font-size: 1.3rem; display: block; line-height: 1.1; margin-bottom: 6px; }
+.shop-hero span { font-size: 0.8rem; opacity: 0.9; }
+.shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.shop-item { border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 0.72rem; color: var(--muted); }
+.shop-item i { display: block; height: 38px; border-radius: 5px; background: var(--bg); margin-bottom: 8px; }
+.shop-wa { justify-self: start; font-size: 0.75rem; font-weight: 600; background: #1e8e4e; color: #fff; padding: 7px 12px; border-radius: 999px; }
+.browser-note { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); padding: 0 20px 14px; }
+
+section { padding-block: 56px; border-top: 1px solid var(--line); }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 3.4vw, 2.25rem); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 8px; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0 0 32px; max-width: 60ch; }
+
+.services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.service { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.service h3 { font-family: var(--font-display); font-size: 1.2rem; margin: 0; }
+.service p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.price { margin-top: auto; padding-top: 12px; font-family: var(--font-mono); font-size: 0.85rem; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-top: 1px dashed var(--line); }
+.price b { color: var(--accent); font-weight: 500; }
+
+.work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.project { border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; background: var(--surface); }
+.project .kind { font-family: var(--font-mono); font-size: 0.72rem; color: var(--signal); letter-spacing: 0.04em; }
+.project h3 { font-family: var(--font-display); font-size: 1.35rem; margin: 0; letter-spacing: -0.01em; }
+.project p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+.tag { font-family: var(--font-mono); font-size: 0.7rem; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; color: var(--muted); }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; counter-reset: s; }
+.steps li { counter-increment: s; border-top: 2px solid var(--fg); padding-top: 14px; min-width: 0; }
+.steps li::before { content: "Step " counter(s); display: block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--signal); margin-bottom: 6px; }
+.steps b { display: block; font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 4px; }
+.steps span { color: var(--muted); font-size: 0.92rem; }
+
+.contact-card { background: var(--fg); color: var(--bg); border-radius: 16px; padding: clamp(24px, 5vw, 48px); display: grid; gap: 20px; }
+.contact-card h2 { margin: 0; }
+.contact-card p { margin: 0; max-width: 52ch; opacity: 0.8; }
+.contact-card .btn { background: transparent; color: var(--bg); border-color: color-mix(in srgb, var(--bg) 40%, transparent); }
+.contact-card .btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.contact-list { display: flex; gap: 12px; flex-wrap: wrap; }
+footer { padding-top: 28px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-block: 24px 48px; }
+  .services, .work { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  section { padding-block: 44px; }
+}
+@media (max-width: 480px) {
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .shop-grid { gap: 6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn, nav a { transition: color 0.15s, filter 0.15s; }
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top">Aditya<span>.</span>dev</a>
+    <nav aria-label="Sections">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">WEB DEVELOPER · FREELANCE</p>
+        <h1>Websites that a small business can <em>use the same week</em>.</h1>
+        <p class="lede">I'm Aditya. I build clean, fast, mobile-friendly websites and landing pages for shops, coaching centres, cafes and small brands. You send the details, I send back a site that works on every phone.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#contact">Get a free demo</a>
+          <a class="btn" href="#work">See my work</a>
+        </div>
+      </div>
+
+      <div class="browser" aria-label="Sample one-page shop website layout">
+        <div class="browser-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="url">yourbusiness.netlify.app</span>
+        </div>
+        <div class="shop">
+          <div class="shop-hero"><b>Fresh every morning</b><span>Order by WhatsApp, pick up in 30 minutes</span></div>
+          <div class="shop-grid">
+            <div class="shop-item"><i></i>Menu</div>
+            <div class="shop-item"><i></i>Prices</div>
+            <div class="shop-item"><i></i>Find us</div>
+          </div>
+          <span class="shop-wa">Order on WhatsApp</span>
+        </div>
+        <div class="browser-note">Sample layout of a one-page shop site</div>
+      </div>
+    </div>
+
+    <section id="services">
+      <h2>What I build</h2>
+      <p class="sub">Clear scope, fixed prices, and delivery in days. Prices are starting points and depend on how much content you have.</p>
+      <div class="services">
+        <article class="service">
+          <h3>One-page business site</h3>
+          <p>Your story, services, photos, location and contact in one clean page, with a WhatsApp button and Google Maps.</p>
+          <div class="price"><span>from <b>₹2,000</b></span><span>3 to 5 days</span></div>
+        </article>
+        <article class="service">
+          <h3>Landing page</h3>
+          <p>A focused page for one offer, product or event, built to make visitors call, message or sign up.</p>
+          <div class="price"><span>from <b>₹3,000</b></span><span>3 to 5 days</span></div>
+        </article>
+        <article class="service">
+          <h3>Fixes and small tools</h3>
+          <p>Broken layout, a slow page, a calculator or a small web tool. Tell me what is wrong and I will give you a price first.</p>
+          <div class="price"><span>from <b>₹500</b></span><span>1 to 2 days</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2>Things I've built</h2>
+      <p class="sub">Projects of my own, made to run in the browser with nothing to install.</p>
+      <div class="work">
+        <article class="project">
+          <span class="kind">GAME</span>
+          <h3>Last Ring</h3>
+          <p>A battle royale game that runs in the browser. Open the link and play, no download needed.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        </article>
+        <article class="project">
+          <span class="kind">WEB APP</span>
+          <h3>MultiXgames</h3>
+          <p>A single-page app with 120 mini games and a way for visitors to publish their own.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Single page</span><span class="tag">120 games</span></div>
+        </article>
+        <article class="project">
+          <span class="kind">WEBSITE</span>
+          <h3>Free Games Online</h3>
+          <p>A game portal on Netlify where visitors browse and play free browser games.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">Netlify</span><span class="tag">Responsive</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="process">
+      <h2>How we work together</h2>
+      <p class="sub">Simple steps, and you see progress before you pay the full amount.</p>
+      <ol class="steps">
+        <li><b>You share details</b><span>Business name, text, logo, photos and any site you like.</span></li>
+        <li><b>I build a demo</b><span>You see a working first version on a link.</span></li>
+        <li><b>You ask for changes</b><span>Revisions are included in every package.</span></li>
+        <li><b>I publish it</b><span>Your site goes live and I hand over the files.</span></li>
+      </ol>
+    </section>
+
+    <section id="contact">
+      <div class="contact-card">
+        <h2>Need a website for your business?</h2>
+        <p>Message me with what you do. I will reply with a price and a time, and I can make a free demo of your page first.</p>
+        <div class="contact-list" id="contact-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Aditya · Web developer</span>
+    <span>Built by hand with HTML, CSS and JavaScript</span>
+  </footer>
+</div>
+
+<script>
+// Fill in the links you want visitors to use. Empty entries are hidden.
+var CONTACT = {
+  whatsappNumber: "",   // digits only with country code, e.g. 919876543210
+  fiverrUrl: "",        // e.g. https://www.fiverr.com/your-username
+  instagramUrl: ""      // e.g. https://www.instagram.com/your-username
+};
+(function () {
+  var list = document.getElementById("contact-list");
+  function add(label, href, primary) {
+    var a = document.createElement("a");
+    a.className = "btn" + (primary ? " primary" : "");
+    a.textContent = label;
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    list.appendChild(a);
+  }
+  if (CONTACT.whatsappNumber) add("Message on WhatsApp", "https://wa.me/" + CONTACT.whatsappNumber + "?text=" + encodeURIComponent("Hi Aditya, I need a website for my business."), true);
+  if (CONTACT.fiverrUrl) add("Order on Fiverr", CONTACT.fiverrUrl, !CONTACT.whatsappNumber);
+  if (CONTACT.instagramUrl) add("Instagram", CONTACT.instagramUrl, false);
+  if (!list.children.length) {
+    var p = document.createElement("p");
+    p.textContent = "Contact links are coming soon.";
+    list.appendChild(p);
+  }
+})();
+</script>
+
+</body></html>
